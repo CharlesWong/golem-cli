@@ -29,6 +29,7 @@ pub mod error;
 pub mod fs;
 pub mod fuzzy;
 pub mod log;
+pub mod mcp_server;
 pub mod model;
 pub mod validation;
 pub mod wasm_rpc_stubgen;

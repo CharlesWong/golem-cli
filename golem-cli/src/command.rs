@@ -545,6 +545,15 @@ pub enum GolemCliSubcommand {
         /// Selects shell
         shell: clap_complete::Shell,
     },
+    /// Start MCP (Model Context Protocol) server, exposing all CLI commands as tools
+    Mcp {
+        /// Port for Streamable HTTP transport (0 or omitted = stdio)
+        #[arg(long, default_value_t = 0)]
+        port: u16,
+        /// Use stdio transport (default when --port is 0)
+        #[arg(long, default_value_t = false)]
+        stdio: bool,
+    },
 }
 
 pub mod shared_args {
