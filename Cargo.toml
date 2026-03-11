@@ -133,6 +133,7 @@ wit-bindgen-rust = "0.43.0"
 wit-component = "0.235"
 wit-encoder = "0.235"
 wit-parser = "0.235"
+rust-mcp-sdk = { version = "0.8", features = ["server", "macros", "stdio", "hyper-server", "streamable-http"] }
 
 [patch.crates-io]
 golem-client = { git = "https://github.com/golemcloud/golem.git", tag = "v1.3.0-dev.25" }

@@ -352,6 +352,13 @@ impl<Hooks: CommandHandlerHooks + 'static> CommandHandler<Hooks> {
                     .await
             }
             GolemCliSubcommand::Completion { shell } => self.cmd_completion(shell),
+            GolemCliSubcommand::Mcp { port, host } => {
+                if port == 0 {
+                    crate::mcp_server::start_stdio().await
+                } else {
+                    crate::mcp_server::start_http(&host, port).await
+                }
+            }
         }
     }
 
